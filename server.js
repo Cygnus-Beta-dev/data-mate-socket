@@ -25,7 +25,7 @@ const io = new Server(server, {
     methods: ["GET", "POST"],
     credentials: true,
   },
-  transports: ["websocket","polling"],
+  transports: ["websocket", "polling"],
   pingTimeout: 60000,
   pingInterval: 25000,
 });
@@ -100,7 +100,13 @@ io.on("connection", (socket) => {
     io.emit("online-users", Array.from(onlineUsers.values()));
   });
 });
-
+app.get("/health", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Server is running",
+    timestamp: new Date().toISOString(),
+  });
+});
 server.listen(3001, "0.0.0.0", () => {
   console.log("🚀 Socket server running on port 3001");
 });
